@@ -1,0 +1,39 @@
+.App {
+  text-align: center;
+}
+
+/* Custom scrollbar for chat messages */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Dark mode scrollbar */
+.dark .chat-messages::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+.dark .chat-messages::-webkit-scrollbar-thumb {
+  background: #6b7280;
+}
+
+.dark .chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+
+
+

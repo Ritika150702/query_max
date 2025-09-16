@@ -1,0 +1,35 @@
+# FastAPI and ASGI server
+fastapi
+uvicorn[standard]
+
+# Database
+oracledb
+
+# Data validation and serialization
+pydantic
+
+# HTTP client
+httpx
+
+# Security
+python-multipart
+
+# System monitoring
+psutil
+
+# Environment variables
+python-dotenv
+
+# CORS support
+fastapi-cors
+
+# Additional utilities
+python-jose[cryptography]
+passlib[bcrypt]
+
+# Development dependencies
+pytest
+pytest-asyncio
+black
+isort
+flake8
