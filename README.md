@@ -1,113 +1,202 @@
-# Query Max
+# Query Max - AI-Powered Data Analysis Tool
 
-A modern, responsive chat interface built with React and integrated with OpenAI's GPT API for Query Max - a specialized AI data analysis and visualization assistant by Optin Solutions.
+A modern, intelligent data analysis platform that combines AI-powered SQL query generation, data visualization, and comprehensive analytics in a clean, intuitive interface.
 
-## Features
+## 🚀 Features
 
-- 🤖 **AI-Powered Chat**: Integrated with OpenAI GPT-3.5-turbo for intelligent conversations
-- 🌙 **Dark Mode**: Toggle between light and dark themes
-- 📱 **Responsive Design**: Optimized for desktop, tablet, and mobile devices
-- ⚡ **Real-time Typing Indicators**: Visual feedback during AI responses
-- 🎨 **Modern UI**: Clean, minimal design with smooth animations
-- 💬 **Message History**: Persistent conversation context
-- 🔄 **Error Handling**: Robust error handling with user-friendly messages
+- **AI-Powered SQL Generation**: Generate complex SQL queries using natural language
+- **Interactive Data Visualization**: Create charts and graphs with intelligent recommendations
+- **Real-time Data Analysis**: Get instant insights and recommendations
+- **Oracle Database Integration**: Direct connection to Oracle databases
+- **Modern UI/UX**: Clean, responsive design built with React and Tailwind CSS
+- **Tag-based Processing**: Use `#sql`, `#chart`, `#analysis`, `#explain` tags for specific functionality
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-- **Frontend**: React 18, Vite
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **State Management**: Zustand
-- **HTTP Client**: Axios
-- **Icons**: Lucide React
-- **Notifications**: React Hot Toast
+### Frontend
+- **React 18** with Vite
+- **Tailwind CSS** for styling
+- **Axios** for API calls
+- **Recharts** for data visualization
+- **Framer Motion** for animations
 
-## Setup Instructions
+### Backend
+- **Node.js** with Express
+- **Oracle Database** integration
+- **Python** for data processing
+- **CORS** enabled for cross-origin requests
 
-1. **Install Dependencies**
-   ```bash
-   npm install
-   ```
+## 📋 Prerequisites
 
-2. **Start Development Server**
-   ```bash
-   npm run dev
-   ```
+Before you begin, ensure you have the following installed:
+- Node.js (v16 or higher)
+- Python (v3.8 or higher)
+- Oracle Database access
+- Git
 
-3. **Build for Production**
-   ```bash
-   npm run build
-   ```
+## 🔧 Installation & Setup
 
-## API Configuration
-
-The app is configured to use OpenAI's GPT-3.5-turbo model. The API key is already included in the configuration.
-
-## Project Structure
-
-```
-src/
-├── components/          # Reusable UI components
-│   ├── MessageBubble.jsx
-│   ├── TypingIndicator.jsx
-│   └── ChatInput.jsx
-├── pages/              # Page components
-│   └── ChatPage.jsx
-├── services/           # API services
-│   └── api.js
-├── store/              # State management
-│   └── chatStore.js
-├── utils/              # Utility functions
-│   └── cn.js
-└── App.jsx             # Main app component
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Ritika150702/query_max.git
+cd query_max
 ```
 
-## Features in Detail
+### 2. Environment Configuration
 
-### Chat Interface
-- Clean, modern message bubbles with user/AI differentiation
-- Auto-scrolling to latest messages
-- Typing indicators during AI responses
-- Message timestamps
+Create a `.env` file in the root directory:
+```bash
+cp clientnest-chat/env.example .env
+```
 
-### Responsive Design
-- Mobile-first approach
-- Collapsible sidebar on mobile
-- Touch-friendly interface elements
-- Optimized for all screen sizes
+Edit the `.env` file with your actual API keys:
+```env
+# OpenAI API Configuration
+VITE_OPENAI_API_KEY=your_actual_openai_api_key_here
+VITE_OPENAI_API_URL=https://api.openai.com/v1
 
-### Error Handling
-- Network error handling
-- API rate limit handling
-- User-friendly error messages
-- Retry mechanisms
+# Backend API Configuration
+VITE_BACKEND_API_URL=http://localhost:5000/api
+```
 
-### Accessibility
-- Keyboard navigation support
-- Screen reader friendly
-- High contrast mode support
-- Focus management
+### 3. Install Dependencies
 
-## Customization
+#### Frontend Dependencies
+```bash
+npm install
+```
 
-### Styling
-The app uses Tailwind CSS with custom configurations. You can modify colors, spacing, and other design tokens in `tailwind.config.js`.
+#### Backend Dependencies
+```bash
+cd backend
+npm install
+```
 
-### API Integration
-To use a different AI model or API, modify the `sendMessage` function in `src/services/api.js`.
+#### Python Dependencies
+```bash
+pip install -r requirements.txt
+```
 
-### State Management
-The chat state is managed using Zustand. You can extend the store in `src/store/chatStore.js` for additional features.
+### 4. Database Setup
 
-## Deployment
+1. Ensure your Oracle database is accessible
+2. Update database connection details in `backend/services/database.js`
+3. Run the schema generator:
+```bash
+python generator.py
+```
 
-The app is ready for deployment on any static hosting service like Vercel, Netlify, or GitHub Pages.
+### 5. Start the Application
 
-For production deployment:
-1. Run `npm run build`
-2. Deploy the `dist` folder to your hosting service
-3. Configure environment variables if needed
+#### Start Backend Server
+```bash
+cd backend
+npm run dev
+```
 
-## License
+#### Start Frontend Development Server
+```bash
+npm run dev
+```
 
-MIT License - feel free to use this project for your own applications.
+The application will be available at `http://localhost:5173`
+
+## 🎯 Usage
+
+### Tag-based Commands
+
+- **#sql** - Generate SQL queries
+  ```
+  Show me all customers from New York #sql
+  ```
+
+- **#chart** - Get visualization recommendations
+  ```
+  Create a bar chart for sales data #chart
+  ```
+
+- **#analysis** - Perform data analysis
+  ```
+  Analyze customer behavior patterns #analysis
+  ```
+
+- **#explain** - Get detailed explanations
+  ```
+  Explain how this query works #explain
+  ```
+
+### Example Workflows
+
+1. **Data Query & Visualization**:
+   - Ask: "Show me monthly sales trends #sql"
+   - Get SQL query and execute it
+   - Ask: "Create a line chart for this data #chart"
+   - Get visualization recommendations
+
+2. **Data Analysis**:
+   - Ask: "Analyze customer retention rates #analysis"
+   - Get comprehensive analysis with insights and recommendations
+
+## 🔒 Security
+
+- All API keys are stored in environment variables
+- Database credentials are secured
+- CORS is properly configured
+- Rate limiting is implemented
+
+## 📁 Project Structure
+
+```
+query_max/
+├── src/                    # Frontend React application
+│   ├── components/         # Reusable UI components
+│   ├── pages/             # Page components
+│   ├── services/          # API services
+│   └── utils/             # Utility functions
+├── backend/               # Backend Express server
+│   ├── routes/            # API routes
+│   ├── services/          # Business logic
+│   └── middleware/        # Custom middleware
+├── docs/                  # Documentation
+└── clientnest-chat/       # Additional chat functionality
+```
+
+## 🚀 Deployment
+
+### Frontend Deployment
+```bash
+npm run build
+```
+
+### Backend Deployment
+Ensure all environment variables are set in your production environment.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🆘 Support
+
+If you encounter any issues or have questions:
+
+1. Check the documentation in the `docs/` folder
+2. Review the example files in `backend/examples/`
+3. Open an issue on GitHub
+
+## 🔄 Version History
+
+- **v1.0.0** - Initial release with core functionality
+- **v1.1.0** - Added chart visualization features
+- **v1.2.0** - Enhanced AI integration and tag system
+
+---
+
+**Note**: Make sure to never commit your actual API keys to the repository. Always use environment variables for sensitive information.
