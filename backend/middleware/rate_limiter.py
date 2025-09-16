@@ -23,18 +23,22 @@ class RateLimiter:
             'last_refill': time.time()
         })
         
-        # Cleanup task
+        # Cleanup task - will be started when event loop is available
         self._cleanup_task = None
-        self._start_cleanup_task()
+        self._cleanup_started = False
     
-    def _start_cleanup_task(self):
-        """Start cleanup task for old buckets"""
+    async def _start_cleanup_task(self):
+        """Start cleanup task for old buckets - call this when event loop is running"""
+        if self._cleanup_started:
+            return
+            
         async def cleanup():
             while True:
                 await asyncio.sleep(300)  # Cleanup every 5 minutes
                 self._cleanup_old_buckets()
         
         self._cleanup_task = asyncio.create_task(cleanup())
+        self._cleanup_started = True
     
     def _cleanup_old_buckets(self):
         """Remove old buckets that haven't been used recently"""

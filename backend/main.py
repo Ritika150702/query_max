@@ -140,6 +140,13 @@ async def startup_event():
         logger.info("✅ Database service initialized")
     except Exception as e:
         logger.warning(f"⚠️ Database service initialization failed: {str(e)}")
+    
+    # Start rate limiter cleanup task
+    try:
+        await rate_limiter._start_cleanup_task()
+        logger.info("✅ Rate limiter cleanup task started")
+    except Exception as e:
+        logger.warning(f"⚠️ Rate limiter cleanup task failed to start: {str(e)}")
 
 # Shutdown event
 @app.on_event("shutdown")
